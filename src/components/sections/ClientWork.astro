@@ -70,15 +70,15 @@ import SectionTitle from '../SectionTitle.astro'
       status="Client Work"
       statuses={['Closed Source']}
       image={hotlyImg}
-      description="A live creator-payments platform where fans send paid letters and subscribe to creators on a weekly cadence. Ongoing engagement across the Go + Postgres + Redis backend, Next.js frontend, and cron jobs — covering paid onboarding & Stripe billing alongside a message-storage security overhaul."
+      description="A live creator-payments platform where fans send paid letters, subscribe weekly, and book paid 1:1 Zoom calls. Ongoing engagement across the Go + Postgres + Redis backend, Next.js frontend, and cron fleet — spanning paid Zoom calls, paid creator onboarding & billing, and a message-storage security overhaul."
       highlights={[
-        'Paid creator onboarding & Stripe subscription billing: card-required 30-day trials, transactional plan claiming under Postgres advisory locks, out-of-order webhook watermarks, and duplicate-subscription election with automatic refund cleanup',
-        'Tiered commission & referral rate step-downs (20% / 10% halving every 5 paid referrals to a 5% floor): counted on first real invoice, reversed on attributable full refunds or disputes, and backed by an idempotent nightly recompute cron',
-        'Billing lapse & recovery state machine: blocks new fan checkouts when past-due or canceled, converges fan-subscription pause/resume via a Redis-locked worker without overwriting creator-paused subs, and keeps legacy creators intact via an additive zero-downtime migration',
-        'Per-message AWS KMS envelope encryption for private paid fan letters: AES-256-GCM data keys with AAD bound to thread and message IDs, zero-downtime encrypted cutover with verified backfill, fail-closed audited admin peek-to-reveal, and p50/p95 decrypt benchmarks',
-        'Earlier in the engagement: share-slug deep links, DOM-to-PNG share cards for public community notes, and an AI reply-review dashboard for creator responses',
+        'Paid 1:1 Zoom calls end to end: DST-aware timezone scheduling with a Postgres exclusion constraint preventing double-booking across schedule edits, 30-min Stripe Checkout holds, snapshotted commission credits, and full-refund cancellation with wallet refund debits',
+        'Per-creator Zoom OAuth & call automation: AES-256-GCM encrypted rotating tokens, unique passcode/waiting-room meetings with unstored fresh host links, .ics booking/reschedule/cancel emails, 12h SMS/email reminders, a 5-min maintenance cron, and a Zoom App Review launch gate ($0 coupon checkout + gated reviewer auth)',
+        'Paid creator onboarding & Stripe subscription billing: card-required 30-day trials, advisory-locked plan claiming, out-of-order webhook watermarks, duplicate-sub election with auto-refund cleanup, and a Redis-locked worker pausing/resuming fan subscriptions on lapse or restart',
+        'Tiered commissions & referral rate step-downs (20% / 10% halving every 5 paid referrals to a 5% floor): attributed on first real invoice, reversed on attributable full refunds or disputes, backed by an idempotent nightly recompute cron and additive zero-downtime migrations',
+        'Per-message AWS KMS envelope encryption for paid fan letters (AES-256-GCM with thread/message-bound AAD, verified zero-downtime backfill, fail-closed audited admin reveal, p50/p95 decrypt benchmarks), plus share-slug cards and an AI reply-review dashboard',
       ]}
-      stack={['Go', 'Stripe', 'AWS KMS', 'Postgres', 'Redis', 'Next.js']}
+      stack={['Go', 'Stripe', 'Zoom', 'AWS KMS', 'Postgres', 'Redis', 'Next.js']}
       websiteUrl="https://www.hotly.com"
       websiteLabel="Visit Hotly"
     />
