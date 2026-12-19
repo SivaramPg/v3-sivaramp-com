@@ -44,6 +44,12 @@ const badges: Record<string, StatusBadge> = {
     lightColor: '#c2410c',
     darkColor: '#fb923c',
   },
+  Internal: {
+    icon: 'mingcute:lock-fill',
+    tint: '#64748b',
+    lightColor: '#334155',
+    darkColor: '#94a3b8',
+  },
   'Internal Tooling': {
     icon: 'mingcute:tool-fill',
     tint: '#64748b',
