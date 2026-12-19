@@ -80,13 +80,13 @@
     0px 0px 0px 1px oklch(0.5 0.2 292 / 0.3),
     0px 2px 4px -1px oklch(0.2 0.06 292 / 0.1),
     0px 4px 8px 0px oklch(0.2 0.06 292 / 0.06);
-  --image-outline: oklch(0 0 0 / 0.1);
+  --image-outline: oklch(0.5 0.252 292 / 0.38);
 }
 
 .dark {
   --shadow-border: 0 0 0 1px oklch(0.88 0.04 292 / 0.14);
   --shadow-border-hover: 0 0 0 1px oklch(0.75 0.16 292 / 0.38);
-  --image-outline: oklch(1 0 0 / 0.1);
+  --image-outline: oklch(0.695 0.21 292 / 0.45);
 }
 
 /* Tactile SVG fractal noise grain over the page canvas */
