@@ -1,4 +1,4 @@
-// Status pill styling: a Solar Bold Duotone (or brand) icon and per-theme accessible accent colors.
+// Status pill styling: a MingCute (or brand) icon and per-theme accessible accent colors.
 // Background tint works in both themes via color-mix against transparent.
 interface StatusBadge {
   icon: string
@@ -9,79 +9,79 @@ interface StatusBadge {
 
 const badges: Record<string, StatusBadge> = {
   'In Stealth': {
-    icon: 'solar:eye-closed-bold-duotone',
+    icon: 'mingcute:eye-close-fill',
     tint: '#8b5cf6',
     lightColor: '#6d28d9',
     darkColor: '#a78bfa',
   },
   'Pre-Launch': {
-    icon: 'solar:rocket-2-bold-duotone',
+    icon: 'mingcute:rocket-fill',
     tint: '#ec4899',
     lightColor: '#be185d',
     darkColor: '#f472b6',
   },
   'Invite-Only': {
-    icon: 'solar:lock-keyhole-bold-duotone',
+    icon: 'mingcute:lock-fill',
     tint: '#f59e0b',
     lightColor: '#b45309',
     darkColor: '#fbbf24',
   },
   'Case Study': {
-    icon: 'solar:book-2-bold-duotone',
+    icon: 'mingcute:book-2-fill',
     tint: '#0ea5e9',
     lightColor: '#0369a1',
     darkColor: '#38bdf8',
   },
   'Client Work': {
-    icon: 'solar:case-minimalistic-bold-duotone',
+    icon: 'mingcute:briefcase-fill',
     tint: '#10b981',
     lightColor: '#047857',
     darkColor: '#34d399',
   },
   Redeploying: {
-    icon: 'solar:restart-bold-duotone',
+    icon: 'mingcute:refresh-2-fill',
     tint: '#f97316',
     lightColor: '#c2410c',
     darkColor: '#fb923c',
   },
   'Internal Tooling': {
-    icon: 'solar:wrench-bold-duotone',
+    icon: 'mingcute:tool-fill',
     tint: '#64748b',
     lightColor: '#334155',
     darkColor: '#94a3b8',
   },
   Prototype: {
-    icon: 'solar:test-tube-bold-duotone',
+    icon: 'mingcute:flask-fill',
     tint: '#d946ef',
     lightColor: '#a21caf',
     darkColor: '#e879f9',
   },
   Archived: {
-    icon: 'solar:archive-bold-duotone',
+    icon: 'mingcute:box-3-fill',
     tint: '#a1a1aa',
     lightColor: '#52525b',
     darkColor: '#a1a1aa',
   },
   'Open Source': {
-    icon: 'solar:code-bold-duotone',
+    icon: 'mingcute:code-fill',
     tint: '#84cc16',
     lightColor: '#4d7c0f',
     darkColor: '#a3e635',
   },
   'Closed Source': {
-    icon: 'solar:shield-bold-duotone',
+    icon: 'mingcute:shield-fill',
     tint: '#71717a',
     lightColor: '#3f3f46',
     darkColor: '#a1a1aa',
   },
   Private: {
-    icon: 'solar:key-bold-duotone',
+    icon: 'mingcute:key-2-fill',
     tint: '#78716c',
     lightColor: '#44403c',
     darkColor: '#a8a29e',
   },
   Public: {
-    icon: 'solar:eye-bold-duotone',
+    icon: 'mingcute:eye-2-fill',
     tint: '#38bdf8',
     lightColor: '#0369a1',
     darkColor: '#38bdf8',
@@ -99,7 +99,7 @@ const badges: Record<string, StatusBadge> = {
     darkColor: '#b77dff',
   },
   Remote: {
-    icon: 'solar:global-bold-duotone',
+    icon: 'mingcute:earth-fill',
     tint: '#14b8a6',
     lightColor: '#0f766e',
     darkColor: '#2dd4bf',

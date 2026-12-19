@@ -29,11 +29,11 @@ const {
 // Pick a link icon from the destination; explicit `icon` on a link wins.
 function linkIcon(href: string): string {
   const host = new URL(href).hostname
-  if (host.endsWith('github.com')) return 'ph:github-logo-fill'
+  if (host.endsWith('github.com')) return 'mingcute:github-fill'
   if (host.endsWith('npmjs.com')) return 'simple-icons:npm'
   if (host.endsWith('dev.to')) return 'ph:dev-to-logo-fill'
   if (host.endsWith('solana.com')) return 'simple-icons:solana'
-  return 'solar:square-top-down-bold-duotone'
+  return 'mingcute:arrow-right-up-line'
 }
 
 const links: Link[] = [
@@ -93,7 +93,7 @@ const fullImage = image
             {highlights.map((highlight: string) => (
               <li class="flex gap-2 text-sm text-gray-600 dark:text-gray-400 text-pretty">
                 <Icon
-                  name="solar:check-circle-bold-duotone"
+                  name="mingcute:check-fill"
                   class="w-4 h-4 shrink-0 mt-0.5 text-accent-600 dark:text-accent-400"
                   aria-hidden="true"
                 />
