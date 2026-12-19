@@ -13,6 +13,32 @@
 
 @theme {
   --font-sans: 'Inter Variable', ui-sans-serif, system-ui, sans-serif;
+
+  /* Ultraviolet Studio: porcelain-to-plum-obsidian neutral ramp */
+  --color-gray-50: oklch(0.992 0.005 292);
+  --color-gray-100: oklch(0.96 0.01 292);
+  --color-gray-200: oklch(0.91 0.014 292);
+  --color-gray-300: oklch(0.83 0.018 292);
+  --color-gray-400: oklch(0.68 0.02 292);
+  --color-gray-500: oklch(0.53 0.02 292);
+  --color-gray-600: oklch(0.42 0.02 292);
+  --color-gray-700: oklch(0.325 0.02 292);
+  --color-gray-800: oklch(0.228 0.024 292);
+  --color-gray-900: oklch(0.165 0.026 292);
+  --color-gray-950: oklch(0.115 0.024 292);
+
+  /* Ultraviolet Studio: royal violet accent ramp */
+  --color-accent-50: oklch(0.972 0.018 292);
+  --color-accent-100: oklch(0.93 0.048 292);
+  --color-accent-200: oklch(0.865 0.098 292);
+  --color-accent-300: oklch(0.785 0.155 292);
+  --color-accent-400: oklch(0.695 0.21 292);
+  --color-accent-500: oklch(0.585 0.25 292);
+  --color-accent-600: oklch(0.5 0.252 292);
+  --color-accent-700: oklch(0.43 0.225 292);
+  --color-accent-800: oklch(0.355 0.18 292);
+  --color-accent-900: oklch(0.28 0.125 292);
+  --color-accent-950: oklch(0.205 0.08 292);
 }
 
 /* Tailwind v4 changed the default border color from gray-200 to currentColor.
@@ -25,34 +51,75 @@
   ::file-selector-button {
     border-color: var(--color-gray-200, currentColor);
   }
+
+  ::selection {
+    background-color: var(--color-accent-200);
+    color: var(--color-gray-950);
+  }
+
+  .dark ::selection {
+    background-color: var(--color-accent-800);
+    color: var(--color-gray-50);
+  }
+
+  :focus-visible {
+    outline-color: var(--color-accent-600);
+  }
+
+  .dark :focus-visible {
+    outline-color: var(--color-accent-400);
+  }
 }
 
 :root {
   --shadow-border:
-    0px 0px 0px 1px oklch(0 0 0 / 0.08),
-    0px 1px 2px -1px oklch(0 0 0 / 0.08),
-    0px 2px 4px 0px oklch(0 0 0 / 0.05);
+    0px 0px 0px 1px oklch(0.3 0.04 292 / 0.11),
+    0px 1px 2px -1px oklch(0.2 0.04 292 / 0.08),
+    0px 2px 4px 0px oklch(0.2 0.04 292 / 0.05);
   --shadow-border-hover:
-    0px 0px 0px 1px oklch(0 0 0 / 0.14),
-    0px 2px 4px -1px oklch(0 0 0 / 0.1),
-    0px 4px 8px 0px oklch(0 0 0 / 0.06);
+    0px 0px 0px 1px oklch(0.5 0.2 292 / 0.3),
+    0px 2px 4px -1px oklch(0.2 0.06 292 / 0.1),
+    0px 4px 8px 0px oklch(0.2 0.06 292 / 0.06);
   --image-outline: oklch(0 0 0 / 0.1);
 }
 
 .dark {
-  --shadow-border: 0 0 0 1px oklch(1 0 0 / 0.12);
-  --shadow-border-hover: 0 0 0 1px oklch(1 0 0 / 0.22);
+  --shadow-border: 0 0 0 1px oklch(0.88 0.04 292 / 0.14);
+  --shadow-border-hover: 0 0 0 1px oklch(0.75 0.16 292 / 0.38);
   --image-outline: oklch(1 0 0 / 0.1);
 }
 
-/* Shared link-button surfaces. `btn` follows the theme; `btn-primary` is the
-   inverse (dark in light mode, light in dark mode) for primary actions. */
+/* Tactile SVG fractal noise grain over the page canvas */
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .09 0 0 0 0 .09 0 0 0 0 .1 0 0 0 -1.6 1.05'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  background-repeat: repeat;
+  background-size: 180px 180px;
+  opacity: 0.16;
+}
+
+.dark body::before {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .92 0 0 0 0 .90 0 0 0 0 .98 0 0 0 -1.6 1.05'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  opacity: 0.14;
+}
+
+body > main {
+  position: relative;
+  z-index: 1;
+}
+
+/* Shared link-button surfaces. `btn` follows the theme; `btn-primary` uses
+   the Ultraviolet Studio royal violet accent for the primary action per view. */
 @utility btn {
-  @apply rounded border border-transparent bg-gray-50 text-gray-900 shadow-(--shadow-border) transition-[box-shadow,background-color,scale] duration-150 ease-out hover:bg-white hover:shadow-(--shadow-border-hover) active:scale-[0.96] dark:bg-gray-900 dark:text-gray-100 dark:hover:bg-gray-800;
+  @apply rounded border border-transparent bg-gray-100 text-gray-950 shadow-(--shadow-border) transition-[box-shadow,background-color,scale] duration-150 ease-out hover:bg-gray-50 hover:shadow-(--shadow-border-hover) active:scale-[0.96] dark:bg-gray-900 dark:text-gray-50 dark:hover:bg-gray-800;
 }
 
 @utility btn-primary {
-  @apply rounded border border-gray-900 bg-gray-900 text-white transition-[box-shadow,background-color,scale] duration-150 ease-out hover:bg-gray-800 hover:shadow-md active:scale-[0.96] dark:border-gray-200 dark:bg-gray-50 dark:text-gray-900 dark:hover:bg-white;
+  @apply rounded border border-transparent bg-accent-600 text-white transition-[box-shadow,background-color,scale] duration-150 ease-out hover:bg-accent-700 hover:shadow-md active:scale-[0.96] dark:bg-accent-400 dark:text-gray-950 dark:hover:bg-accent-300;
 }
 
 .status-badge {
