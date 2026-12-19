@@ -51,6 +51,37 @@ import SectionTitle from '../SectionTitle.astro'
       ]}
     />
     <Project
+      title="Swapi.info"
+      statuses={['Open Source']}
+      iconUrl="/projects/icons/swapi.png"
+      image={swapiImg}
+      description="An open-source, static-first Star Wars API serving 6.1M requests across 33K unique edge clients in 30 days, with 80% handled by CDN cache."
+      highlights={[
+        'Static JSON architecture: no application server or database, just clean CDN rewrites',
+        'Approximately 205K requests served daily, most offloaded to Cloudflare',
+        'No keys, no rate limits, with public uptime monitoring',
+      ]}
+      stack={['Next.js', 'Static JSON', 'CDN edge']}
+      websiteUrl="https://swapi.info"
+      websiteLabel="Live Site"
+      repoUrl="https://github.com/SivaramPg/swapi.info"
+    />
+    <Project
+      title="Anaek Desilog"
+      statuses={['Open Source']}
+      iconUrl="/projects/icons/desilog.png"
+      image={desilogImg}
+      description="Free, CC0 Desi/Indian placeholder-image APIs for anyone who wants placeholders with desi flair."
+      highlights={[
+        'Dynamically sized avatars and characters, in color or black & white',
+        'Static-first delivery split across Vercel and Cloudflare Pages for high availability',
+      ]}
+      stack={['Next.js', 'Vercel', 'Cloudflare Pages']}
+      websiteUrl="https://desilog.sivaramp.com"
+      websiteLabel="Live Site"
+      repoUrl="https://github.com/SivaramPg/desilog"
+    />
+    <Project
       title="Prediction Market Contracts"
       statuses={['Open Source', 'EVM', 'Solana']}
       image={contractsImg}
@@ -171,36 +202,5 @@ import SectionTitle from '../SectionTitle.astro'
       websiteLabel="Live Site"
     />
     */}
-    <Project
-      title="Swapi.info"
-      statuses={['Open Source']}
-      iconUrl="/projects/icons/swapi.png"
-      image={swapiImg}
-      description="An open-source, static-first Star Wars API serving 6.1M requests across 33K unique edge clients in 30 days, with 80% handled by CDN cache."
-      highlights={[
-        'Static JSON architecture: no application server or database, just clean CDN rewrites',
-        'Approximately 205K requests served daily, most offloaded to Cloudflare',
-        'No keys, no rate limits, with public uptime monitoring',
-      ]}
-      stack={['Next.js', 'Static JSON', 'CDN edge']}
-      websiteUrl="https://swapi.info"
-      websiteLabel="Live Site"
-      repoUrl="https://github.com/SivaramPg/swapi.info"
-    />
-    <Project
-      title="Anaek Desilog"
-      statuses={['Open Source']}
-      iconUrl="/projects/icons/desilog.png"
-      image={desilogImg}
-      description="Free, CC0 Desi/Indian placeholder-image APIs for anyone who wants placeholders with desi flair."
-      highlights={[
-        'Dynamically sized avatars and characters, in color or black & white',
-        'Static-first delivery split across Vercel and Cloudflare Pages for high availability',
-      ]}
-      stack={['Next.js', 'Vercel', 'Cloudflare Pages']}
-      websiteUrl="https://desilog.sivaramp.com"
-      websiteLabel="Live Site"
-      repoUrl="https://github.com/SivaramPg/desilog"
-    />
   </div>
 </section>
