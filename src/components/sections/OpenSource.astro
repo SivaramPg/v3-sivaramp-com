@@ -5,10 +5,10 @@ import desilogImg from '../../assets/projects/desilog.jpg'
 import markdownbinImg from '../../assets/projects/markdownbin.png'
 import contractsImg from '../../assets/projects/prediction-contracts.webp'
 import pwaIconsImg from '../../assets/projects/pwa-icons.png'
-import rawdocsImg from '../../assets/projects/rawdocs.png'
+// import rawdocsImg from '../../assets/projects/rawdocs.png'
 import siteMetadataImg from '../../assets/projects/site-metadata.png'
 import swapiImg from '../../assets/projects/swapi.jpg'
-import tuulkitImg from '../../assets/projects/tuulkit.png'
+// import tuulkitImg from '../../assets/projects/tuulkit.png'
 import Project from '../Project.astro'
 import SectionTitle from '../SectionTitle.astro'
 ---
@@ -16,6 +16,40 @@ import SectionTitle from '../SectionTitle.astro'
 <section class="flex flex-col gap-4 sm:gap-6">
   <SectionTitle title="Open Source & Tools" />
   <div class="flex flex-col divide-y divide-gray-200 dark:divide-gray-800 [&>*]:py-8 [&>*:first-child]:pt-0 [&>*:last-child]:pb-0">
+    <Project
+      title="markdownbin"
+      statuses={['Closed Source']}
+      iconUrl="/projects/icons/markdownbin.png"
+      image={markdownbinImg}
+      description="A zero-knowledge markdown pastebin: end-to-end encrypted, statically rendered, and correct in every writing system. Live in production since 2025."
+      highlights={[
+        'Client-side AES-256-GCM encryption (PBKDF2, 310k iterations) with self-decrypting share links',
+        'The server only ever stores ciphertext; passwords ride the URL hash without touching the wire',
+        'Passwords are NFC-normalized before key derivation, so an accented or Korean password derives the same key on macOS, Windows and Linux',
+        "Correct emphasis and autolink boundaries in Chinese, Japanese and Korean, where CommonMark's delimiter rules break next to ideographic punctuation",
+        'Every paste is prerendered as an immutable static page; a shared link never re-renders and never hits the database',
+        'Live preview runs the same renderer as the published page, in a CodeMirror 6 editor assembled from hand-picked extensions',
+      ]}
+      stack={[
+        'Next.js',
+        'React 19',
+        'Tailwind 4',
+        'CodeMirror 6',
+        'Shiki',
+        'KaTeX',
+        'Mermaid',
+        'Web Crypto',
+        'Brotli',
+      ]}
+      websiteUrl="https://mdbin.sivaramp.com"
+      websiteLabel="Live Site"
+      extraLinks={[
+        {
+          href: 'https://dev.to/sivarampg/series/42542',
+          label: 'Changelog Series',
+        },
+      ]}
+    />
     <Project
       title="Prediction Market Contracts"
       statuses={['Open Source', 'EVM', 'Solana']}
@@ -100,6 +134,7 @@ import SectionTitle from '../SectionTitle.astro'
       websiteUrl="https://site-metadata.sivaramp.com"
       websiteLabel="Live Site"
     />
+    {/*
     <Project
       title="rawdocs"
       iconUrl="/projects/icons/rawdocs.png"
@@ -135,40 +170,7 @@ import SectionTitle from '../SectionTitle.astro'
       websiteUrl="https://tuulkit.sixstrides.com"
       websiteLabel="Live Site"
     />
-    <Project
-      title="markdownbin"
-      statuses={['Closed Source']}
-      iconUrl="/projects/icons/markdownbin.png"
-      image={markdownbinImg}
-      description="A zero-knowledge markdown pastebin: end-to-end encrypted, statically rendered, and correct in every writing system. Live in production since 2025."
-      highlights={[
-        'Client-side AES-256-GCM encryption (PBKDF2, 310k iterations) with self-decrypting share links',
-        'The server only ever stores ciphertext; passwords ride the URL hash without touching the wire',
-        'Passwords are NFC-normalized before key derivation, so an accented or Korean password derives the same key on macOS, Windows and Linux',
-        "Correct emphasis and autolink boundaries in Chinese, Japanese and Korean, where CommonMark's delimiter rules break next to ideographic punctuation",
-        'Every paste is prerendered as an immutable static page; a shared link never re-renders and never hits the database',
-        'Live preview runs the same renderer as the published page, in a CodeMirror 6 editor assembled from hand-picked extensions',
-      ]}
-      stack={[
-        'Next.js',
-        'React 19',
-        'Tailwind 4',
-        'CodeMirror 6',
-        'Shiki',
-        'KaTeX',
-        'Mermaid',
-        'Web Crypto',
-        'Brotli',
-      ]}
-      websiteUrl="https://mdbin.sivaramp.com"
-      websiteLabel="Live Site"
-      extraLinks={[
-        {
-          href: 'https://dev.to/sivarampg/series/42542',
-          label: 'Changelog Series',
-        },
-      ]}
-    />
+    */}
     <Project
       title="Swapi.info"
       statuses={['Open Source']}
