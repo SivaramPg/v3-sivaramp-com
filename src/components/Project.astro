@@ -61,9 +61,9 @@ const fullImage = image
   : null
 ---
 
-<div class="flex w-full gap-4 md:gap-6 flex-col sm:flex-row">
+<div class="flex w-full gap-6 md:gap-10 flex-col sm:flex-row">
   <div class="flex flex-col gap-4 w-full min-w-0">
-    <div class="flex flex-col gap-2 w-full">
+    <div class="flex flex-col gap-3.5 sm:gap-4 w-full">
       <div class="flex items-center gap-3 flex-wrap">
         {
           iconUrl && (
@@ -83,18 +83,18 @@ const fullImage = image
         {statusList.map((label) => <StatusBadge label={label} />)}
       </div>
       <p
-        class="w-full max-w-xl whitespace-pre-line text-sm md:text-base text-gray-700 dark:text-gray-300 text-pretty"
+        class="w-full max-w-xl whitespace-pre-line text-sm md:text-base leading-relaxed text-gray-700 dark:text-gray-300 text-pretty"
       >
         {description}
       </p>
       {
         highlights.length > 0 && (
-          <ul class="flex flex-col gap-2 mb-1 max-w-xl">
+          <ul class="flex flex-col gap-3 max-w-xl">
             {highlights.map((highlight: string) => (
-              <li class="flex gap-2 text-sm text-gray-600 dark:text-gray-400 text-pretty">
+              <li class="flex gap-2.5 text-sm leading-relaxed text-gray-600 dark:text-gray-400 text-pretty">
                 <Icon
                   name="mingcute:check-fill"
-                  class="w-4 h-4 shrink-0 mt-0.5 text-accent-600 dark:text-accent-400"
+                  class="w-4 h-4 shrink-0 mt-1 text-accent-600 dark:text-accent-400"
                   aria-hidden="true"
                 />
                 <span>{highlight}</span>
@@ -103,9 +103,13 @@ const fullImage = image
           </ul>
         )
       }
-      <div class="flex gap-2 flex-wrap w-full">
-        {stack.map((item: string) => <TechChip label={item} />)}
-      </div>
+      {
+        !image && stack.length > 0 && (
+          <div class="flex gap-2 flex-wrap w-full pt-1">
+            {stack.map((item: string) => <TechChip label={item} />)}
+          </div>
+        )
+      }
     </div>
     {
       !image && links.length > 0 && (
@@ -130,7 +134,7 @@ const fullImage = image
   </div>
   {
     image && (
-      <div class="w-full sm:w-72 md:w-96 shrink-0 self-center flex flex-col gap-2">
+      <div class="w-full sm:w-72 md:w-96 shrink-0 sm:self-start sm:pt-1 flex flex-col gap-3">
         <button
           type="button"
           data-lightbox-trigger
@@ -164,6 +168,11 @@ const fullImage = image
                 <span class="font-semibold text-sm">{label}</span>
               </a>
             ))}
+          </div>
+        )}
+        {stack.length > 0 && (
+          <div class="flex gap-2 flex-wrap w-full pt-0.5">
+            {stack.map((item: string) => <TechChip label={item} />)}
           </div>
         )}
       </div>
