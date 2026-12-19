@@ -4,8 +4,10 @@
 
 <button
   id="themeToggle"
+  type="button"
   aria-label="Toggle dark mode"
-  class="border border-gray-200 dark:border-gray-600 rounded-md shadow-xs bg-gray-100 dark:bg-gray-800 text-gray-900 dark:text-gray-100 fixed top-6 right-4 sm:relative sm:top-0 sm:right-0 z-20"
+  aria-pressed="false"
+  class="btn shrink-0 rounded-md"
 >
   <svg
     class="theme-icon sun"
@@ -101,6 +103,11 @@
 
   window.localStorage.setItem('theme', theme)
 
+  const toggleButton = document.getElementById('themeToggle')
+  if (toggleButton) {
+    toggleButton.setAttribute('aria-pressed', String(theme === 'dark'))
+  }
+
   const handleToggleClick = () => {
     const element = document.documentElement
 
@@ -117,9 +124,8 @@
 
     const isDark = element.classList.contains('dark')
     localStorage.setItem('theme', isDark ? 'dark' : 'light')
+    toggleButton?.setAttribute('aria-pressed', String(isDark))
   }
 
-  document
-    .getElementById('themeToggle')
-    .addEventListener('click', handleToggleClick)
+  toggleButton?.addEventListener('click', handleToggleClick)
 </script>

@@ -1,13 +1,21 @@
 ---
-
+import { Icon } from 'astro-icon/components'
 ---
 
 <dialog id="lightbox" aria-label="Enlarged project image">
+  <button
+    id="lightbox-close"
+    type="button"
+    aria-label="Close enlarged image"
+  >
+    <Icon name="lucide:x" class="w-5 h-5" aria-hidden="true" />
+  </button>
   <img id="lightbox-img" alt="" />
 </dialog>
 
 <style>
   #lightbox {
+    position: fixed;
     margin: auto;
     border: 0;
     padding: 0;
@@ -17,7 +25,40 @@
     max-width: none;
     max-height: none;
     overflow: visible;
+    overscroll-behavior: contain;
+  }
+  #lightbox:focus:not(:focus-visible) {
     outline: none;
+  }
+  #lightbox-close {
+    position: absolute;
+    top: 0.75rem;
+    inset-inline-end: 0.75rem;
+    z-index: 10;
+    width: 40px;
+    height: 40px;
+    border-radius: 9999px;
+    display: grid;
+    place-items: center;
+    background: rgb(3 7 18 / 0.82);
+    color: #ffffff;
+    border: 1px solid rgb(255 255 255 / 0.25);
+    cursor: pointer;
+    transition:
+      background-color 150ms ease-out,
+      scale 150ms ease-out;
+  }
+  @media (hover: hover) {
+    #lightbox-close:hover {
+      background: rgb(3 7 18 / 0.96);
+    }
+  }
+  #lightbox-close:active {
+    scale: 0.96;
+  }
+  #lightbox-close:focus-visible {
+    outline: 2px solid #ffffff;
+    outline-offset: 2px;
   }
   #lightbox img {
     display: block;
@@ -26,7 +67,8 @@
     aspect-ratio: var(--ar, 1.9);
     border-radius: 0.75rem;
     box-shadow: 0 24px 80px rgb(0 0 0 / 0.45);
-    outline: none;
+    outline: 1px solid var(--image-outline);
+    outline-offset: -1px;
   }
   #lightbox::backdrop {
     background: rgb(0 0 0 / 0.65);
@@ -50,8 +92,11 @@
 
 <script>
   const dialog = document.getElementById('lightbox') as HTMLDialogElement
+  const closeBtn = document.getElementById('lightbox-close') as HTMLButtonElement
   const dialogImg = document.getElementById('lightbox-img') as HTMLImageElement
+  let activeTrigger: HTMLButtonElement | null = null
   let activeThumb: HTMLImageElement | null = null
+  let isClosing = false
 
   function transition(update: () => void) {
     if (document.startViewTransition) {
@@ -61,10 +106,15 @@
     return null
   }
 
-  function open(thumb: HTMLImageElement) {
+  function open(trigger: HTMLButtonElement, thumb: HTMLImageElement) {
+    activeTrigger = trigger
     activeThumb = thumb
+    isClosing = false
     if (thumb.naturalWidth && thumb.naturalHeight) {
-      dialog.style.setProperty('--ar', String(thumb.naturalWidth / thumb.naturalHeight))
+      dialog.style.setProperty(
+        '--ar',
+        String(thumb.naturalWidth / thumb.naturalHeight),
+      )
     }
     dialogImg.src = thumb.dataset.full || thumb.currentSrc || thumb.src
     dialogImg.alt = thumb.alt
@@ -73,11 +123,15 @@
       thumb.style.viewTransitionName = ''
       dialogImg.style.viewTransitionName = 'lightbox'
       dialog.showModal()
+      closeBtn.focus()
     })
   }
 
   function close() {
+    if (!dialog.open || isClosing) return
+    isClosing = true
     const thumb = activeThumb
+    const trigger = activeTrigger
     const done = transition(() => {
       dialogImg.style.viewTransitionName = ''
       if (thumb) thumb.style.viewTransitionName = 'lightbox'
@@ -86,18 +140,23 @@
     const cleanup = () => {
       if (thumb) thumb.style.viewTransitionName = ''
       activeThumb = null
+      activeTrigger = null
+      isClosing = false
+      trigger?.focus()
     }
     done ? done.finished.then(cleanup) : cleanup()
   }
 
   document.addEventListener('click', (event) => {
-    const thumb = (event.target as HTMLElement).closest?.(
-      'img[data-lightbox]',
-    ) as HTMLImageElement | null
-    if (thumb) open(thumb)
+    const trigger = (event.target as HTMLElement).closest?.(
+      'button[data-lightbox-trigger]',
+    ) as HTMLButtonElement | null
+    if (!trigger) return
+    const thumb = trigger.querySelector('img') as HTMLImageElement | null
+    if (thumb) open(trigger, thumb)
   })
 
-  // Any click inside the open dialog (image or backdrop) closes it.
+  // Any click inside the open dialog (close button, image, or backdrop) closes it.
   dialog.addEventListener('click', close)
   dialog.addEventListener('cancel', (event) => {
     event.preventDefault()

@@ -1,8 +1,8 @@
 ---
 import { getImage, Image } from 'astro:assets'
 import { Icon } from 'astro-icon/components'
-import { statusBadge, statusTint } from '../lib/statusBadge'
-import { techIcon, techTint } from '../lib/techIcons'
+import StatusBadge from './StatusBadge.astro'
+import TechChip from './TechChip.astro'
 
 interface Link {
   href: string
@@ -22,6 +22,7 @@ const {
   websiteUrl,
   websiteLabel = 'Visit Website',
   status,
+  statuses = [],
   extraLinks = [],
 } = Astro.props
 
@@ -36,11 +37,11 @@ function linkIcon(href: string): string {
 }
 
 const links: Link[] = [
-  ...(repoUrl
-    ? [{ href: repoUrl, label: 'View Repo', icon: linkIcon(repoUrl) }]
-    : []),
   ...(websiteUrl
     ? [{ href: websiteUrl, label: websiteLabel, icon: linkIcon(websiteUrl) }]
+    : []),
+  ...(repoUrl
+    ? [{ href: repoUrl, label: 'View Repo', icon: linkIcon(repoUrl) }]
     : []),
   ...extraLinks.map((link: { href: string; label: string; icon?: string }) => ({
     ...link,
@@ -48,10 +49,9 @@ const links: Link[] = [
   })),
 ]
 
-// Large webp variant for the lightbox, so it never upscales the thumbnail.
-const { statuses = [] } = Astro.props
 const statusList: string[] = [...(status ? [status] : []), ...statuses]
 
+// Large webp variant for the lightbox, so it never upscales the thumbnail.
 const fullImage = image
   ? await getImage({
       src: image,
@@ -61,8 +61,8 @@ const fullImage = image
   : null
 ---
 
-<div class="flex w-full gap-4 md:gap-6 flex-col-reverse sm:flex-row">
-  <div class="flex flex-col gap-4 w-full">
+<div class="flex w-full gap-4 md:gap-6 flex-col sm:flex-row">
+  <div class="flex flex-col gap-4 w-full min-w-0">
     <div class="flex flex-col gap-2 w-full">
       <div class="flex items-center gap-3 flex-wrap">
         {
@@ -70,44 +70,28 @@ const fullImage = image
             <img
               src={iconUrl}
               alt=""
-              class="w-8 h-8 sm:w-9 sm:h-9 rounded-lg object-contain"
+              class="w-8 h-8 sm:w-9 sm:h-9 shrink-0 rounded-lg object-contain"
               loading="lazy"
               width="36"
               height="36"
             />
           )
         }
-        <h4 class="font-display text-xl sm:text-2xl md:text-3xl font-bold">
+        <h3 class="font-display text-xl sm:text-2xl md:text-3xl font-bold">
           {title}
-        </h4>
-        {
-          statusList.map((label) => (
-            <div
-              class="rounded-md py-1 px-2 bg-gray-300 dark:bg-gray-800 text-xs font-medium flex items-center gap-1.5"
-              style={statusTint(label)}
-            >
-              {statusBadge(label) && (
-                <Icon
-                  name={statusBadge(label)!.icon}
-                  class="w-3.5 h-3.5"
-                  style={`color: ${statusBadge(label)!.color}`}
-                />
-              )}
-              <span>{label}</span>
-            </div>
-          ))
-        }
+        </h3>
+        {statusList.map((label) => <StatusBadge label={label} />)}
       </div>
       <p
-        class="w-full whitespace-pre-line text-sm md:text-base text-gray-700 dark:text-gray-300"
+        class="w-full max-w-xl whitespace-pre-line text-sm md:text-base text-gray-700 dark:text-gray-300 text-pretty"
       >
         {description}
       </p>
       {
         highlights.length > 0 && (
-          <ul class="flex flex-col gap-2 mb-1">
+          <ul class="flex flex-col gap-2 mb-1 max-w-xl">
             {highlights.map((highlight: string) => (
-              <li class="flex gap-2 text-sm text-gray-600 dark:text-gray-400">
+              <li class="flex gap-2 text-sm text-gray-600 dark:text-gray-400 text-pretty">
                 <Icon
                   name="lucide:check"
                   class="w-4 h-4 shrink-0 mt-0.5 text-gray-400 dark:text-gray-500"
@@ -120,39 +104,24 @@ const fullImage = image
         )
       }
       <div class="flex gap-2 flex-wrap w-full">
-        {
-          stack.map((item: string) => (
-            <div
-              class="p-2 sm:p-2 px-2 sm:px-3 leading-none font-medium rounded-lg flex items-center gap-1.5 text-xs md:text-sm bg-gray-200 dark:bg-gray-800"
-              style={techTint(item)}
-            >
-              {techIcon(item) && (
-                <img
-                  src={techIcon(item)}
-                  alt=""
-                  class="w-3.5 h-3.5 rounded-xs object-contain"
-                  loading="lazy"
-                  width="14"
-                  height="14"
-                />
-              )}
-              <span class="">{item}</span>
-            </div>
-          ))
-        }
+        {stack.map((item: string) => <TechChip label={item} />)}
       </div>
     </div>
     {
       !image && links.length > 0 && (
         <div class="flex gap-2 md:gap-4 items-center flex-wrap">
-          {links.map(({ href, label, icon }) => (
+          {links.map(({ href, label, icon }, index) => (
             <a
               target="_blank"
               href={href}
-              class="btn-primary flex gap-2 items-center justify-center p-2"
+              aria-label={`${label} — ${title}`}
+              class:list={[
+                index === 0 ? 'btn-primary' : 'btn',
+                'flex gap-2 items-center justify-center ps-2.5 pe-3 py-2',
+              ]}
             >
-              <Icon name={icon} class="w-4 h-4" />
-              <p class="font-semibold text-sm">{label}</p>
+              <Icon name={icon} class="w-4 h-4 shrink-0" aria-hidden="true" />
+              <span class="font-semibold text-sm">{label}</span>
             </a>
           ))}
         </div>
@@ -162,27 +131,37 @@ const fullImage = image
   {
     image && (
       <div class="w-full sm:w-72 md:w-96 shrink-0 self-center flex flex-col gap-2">
-        <Image
-          src={image}
-          alt={imageAlt ?? `${title} preview`}
-          class="w-full aspect-[1.9/1] object-cover rounded-lg outline -outline-offset-1 outline-black/10 dark:outline-white/10 bg-gray-100 dark:bg-gray-900 cursor-zoom-in"
-          loading="lazy"
-          format="webp"
-          widths={[480, 800, 1200]}
-          sizes="(min-width: 640px) 384px, 92vw"
-          data-lightbox
-          data-full={fullImage?.src}
-        />
+        <button
+          type="button"
+          data-lightbox-trigger
+          aria-label={`Enlarge ${title} preview`}
+          class="block w-full rounded-lg cursor-zoom-in text-start"
+        >
+          <Image
+            src={image}
+            alt={imageAlt ?? `${title} preview`}
+            class="w-full aspect-[1.9/1] object-cover rounded-lg outline -outline-offset-1 outline-black/10 dark:outline-white/10 bg-gray-100 dark:bg-gray-900"
+            loading="lazy"
+            format="webp"
+            widths={[480, 800, 1200]}
+            sizes="(min-width: 640px) 384px, 92vw"
+            data-full={fullImage?.src}
+          />
+        </button>
         {links.length > 0 && (
           <div class="grid grid-cols-2 gap-2">
-            {links.map(({ href, label, icon }) => (
+            {links.map(({ href, label, icon }, index) => (
               <a
                 target="_blank"
                 href={href}
-                class="odd:last:col-span-2 btn-primary flex gap-2 items-center justify-center p-2"
+                aria-label={`${label} — ${title}`}
+                class:list={[
+                  index === 0 ? 'btn-primary' : 'btn',
+                  'odd:last:col-span-2 flex gap-2 items-center justify-center ps-2.5 pe-3 py-2',
+                ]}
               >
-                <Icon name={icon} class="w-4 h-4" />
-                <p class="font-semibold text-sm">{label}</p>
+                <Icon name={icon} class="w-4 h-4 shrink-0" aria-hidden="true" />
+                <span class="font-semibold text-sm">{label}</span>
               </a>
             ))}
           </div>

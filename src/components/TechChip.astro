@@ -1,0 +1,30 @@
+---
+import { techIcon, techTint } from '../lib/techIcons'
+
+interface Props {
+  label: string
+}
+
+const { label } = Astro.props
+const icon = techIcon(label)
+const tint = techTint(label)
+---
+
+<div
+  class="py-1.5 px-2.5 leading-none font-medium rounded-lg flex items-center gap-1.5 text-xs md:text-sm bg-gray-200 dark:bg-gray-800"
+  style={tint}
+>
+  {
+    icon && (
+      <img
+        src={icon}
+        alt=""
+        class="w-3.5 h-3.5 shrink-0 rounded-xs object-contain"
+        loading="lazy"
+        width="14"
+        height="14"
+      />
+    )
+  }
+  <span>{label}</span>
+</div>

@@ -1,6 +1,6 @@
 ---
-import { techIcon, techTint } from '../../lib/techIcons'
 import SectionTitle from '../SectionTitle.astro'
+import TechChip from '../TechChip.astro'
 
 const skillGroups: { category: string; skills: string[] }[] = [
   {
@@ -71,24 +71,7 @@ const skillGroups: { category: string; skills: string[] }[] = [
             {category}
           </p>
           <div class="flex items-center gap-2 flex-wrap">
-            {skills.map((skill) => (
-              <div
-                class="rounded-full py-1.5 px-3 bg-gray-100 dark:bg-gray-900 flex items-center justify-center gap-1.5"
-                style={techTint(skill)}
-              >
-                {techIcon(skill) && (
-                  <img
-                    src={techIcon(skill)}
-                    alt=""
-                    class="w-4 h-4 rounded-xs object-contain"
-                    loading="lazy"
-                    width="16"
-                    height="16"
-                  />
-                )}
-                <span class="leading-none text-sm sm:text-base">{skill}</span>
-              </div>
-            ))}
+            {skills.map((skill) => <TechChip label={skill} />)}
           </div>
         </div>
       ))

@@ -8,29 +8,29 @@ const links = [
   { href: 'https://sivarampg.medium.com/', label: 'Medium', icon: 'simple-icons:medium' },
   { href: 'https://dev.to/sivarampg', label: 'DEV Community', icon: 'simple-icons:devdotto' },
   { href: 'https://x.com/SivaramPg', label: 'X (Twitter)', icon: 'simple-icons:x' },
-  { href: 'mailto:dev.sivaramp@gmail.com', label: 'Email Address', icon: 'email' },
+  { href: 'mailto:dev.sivaramp@gmail.com', label: 'Email Me', icon: 'email' },
 ]
 ---
 
 <footer
-  class="min-h-32 flex items-center justify-between flex-wrap max-w-5xl mx-auto px-4"
+  class="min-h-32 flex items-center justify-between gap-4 flex-wrap max-w-5xl mx-auto px-4 py-6"
 >
   <p class="text-sm sm:text-base md:text-lg font-medium">
     Made with ❤️ by Sivaram Pandariganthan © {new Date().getFullYear()}
   </p>
 
-  <section class="flex gap-8 items-center flex-wrap">
+  <nav aria-label="Footer social links" class="flex gap-8 items-center flex-wrap">
     {
       links.map(({ href, label, icon }) => (
         <a
           target="_blank"
           href={href}
           aria-label={label}
-          class="text-gray-900 dark:text-gray-100"
+          class="p-2 -m-2 inline-flex items-center justify-center text-gray-900 dark:text-gray-100 rounded"
         >
-          <Icon name={icon} class="w-5 h-5 md:w-6 md:h-6" aria-hidden="true" />
+          <Icon name={icon} class="w-5 h-5 md:w-6 md:h-6 shrink-0" aria-hidden="true" />
         </a>
       ))
     }
-  </section>
+  </nav>
 </footer>

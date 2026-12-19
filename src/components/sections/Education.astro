@@ -5,18 +5,20 @@ import SectionTitle from '../SectionTitle.astro'
 
 <section class="flex flex-col gap-4 sm:gap-6">
   <SectionTitle title="Education" />
-  <div class="border-gray-500 border-l-2 pl-4 pb-8 relative last-of-type:pb-2">
+  <div class="border-gray-500 border-s-2 ps-4 pb-8 relative last-of-type:pb-2">
     <Pulse
-      class:list={'absolute top-0 left-0 -translate-x-[9px] translate-y-[6px]'}
+      class:list={
+        'absolute top-0 start-0 -translate-x-[9px] rtl:translate-x-[9px] translate-y-[6px]'
+      }
     />
     <div class="flex items-center justify-between gap-2 md:gap-4 flex-wrap">
-      <h4 class="font-display font-bold text-xl md:text-2xl">
+      <h3 class="font-display font-bold text-xl md:text-2xl">
         Electronics Engineering
-      </h4>
-      <p class="text-xl font-medium">2012 - 2017</p>
+      </h3>
+      <p class="text-xl font-medium tabular-nums">2012–2017</p>
     </div>
     <p
-      class="w-3/4 text-sm sm:text-base md:text-lg text-gray-700 dark:text-gray-300"
+      class="max-w-2xl text-sm sm:text-base md:text-lg text-gray-700 dark:text-gray-300 text-pretty"
     >
       Completed my Bachelor of Engineering degree in Electronics from Shah &
       Anchor Kutchhi Engineering College, Chembur affiliated with the Mumbai

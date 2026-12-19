@@ -1,35 +1,117 @@
-// Status pill styling: a lucide icon and accent color per status label.
+// Status pill styling: a lucide icon and per-theme accessible accent colors.
 // Background tint works in both themes via color-mix against transparent.
 interface StatusBadge {
   icon: string
-  color: string
+  tint: string
+  lightColor: string
+  darkColor: string
 }
 
 const badges: Record<string, StatusBadge> = {
-  'In Stealth': { icon: 'lucide:eye-off', color: '#8b5cf6' },
-  'Pre-launch': { icon: 'lucide:rocket', color: '#ec4899' },
-  'Invite-only': { icon: 'lucide:lock', color: '#f59e0b' },
-  'Case Study': { icon: 'lucide:book-open', color: '#0ea5e9' },
-  'Client work': { icon: 'lucide:briefcase', color: '#10b981' },
-  Redeploying: { icon: 'lucide:refresh-cw', color: '#f97316' },
-  'Internal Tooling': { icon: 'lucide:wrench', color: '#64748b' },
-  Prototype: { icon: 'lucide:flask-conical', color: '#d946ef' },
-  Archived: { icon: 'lucide:archive', color: '#a1a1aa' },
-  'Open Source': { icon: 'lucide:code', color: '#84cc16' },
-  'Closed Source': { icon: 'lucide:shield', color: '#71717a' },
-  Private: { icon: 'lucide:key-round', color: '#78716c' },
-  Public: { icon: 'lucide:eye', color: '#38bdf8' },
-  EVM: { icon: 'simple-icons:ethereum', color: '#627eea' },
-  Solana: { icon: 'simple-icons:solana', color: '#9945ff' },
-  Remote: { icon: 'lucide:globe', color: '#14b8a6' },
+  'In Stealth': {
+    icon: 'lucide:eye-off',
+    tint: '#8b5cf6',
+    lightColor: '#6d28d9',
+    darkColor: '#a78bfa',
+  },
+  'Pre-Launch': {
+    icon: 'lucide:rocket',
+    tint: '#ec4899',
+    lightColor: '#be185d',
+    darkColor: '#f472b6',
+  },
+  'Invite-Only': {
+    icon: 'lucide:lock',
+    tint: '#f59e0b',
+    lightColor: '#b45309',
+    darkColor: '#fbbf24',
+  },
+  'Case Study': {
+    icon: 'lucide:book-open',
+    tint: '#0ea5e9',
+    lightColor: '#0369a1',
+    darkColor: '#38bdf8',
+  },
+  'Client Work': {
+    icon: 'lucide:briefcase',
+    tint: '#10b981',
+    lightColor: '#047857',
+    darkColor: '#34d399',
+  },
+  Redeploying: {
+    icon: 'lucide:refresh-cw',
+    tint: '#f97316',
+    lightColor: '#c2410c',
+    darkColor: '#fb923c',
+  },
+  'Internal Tooling': {
+    icon: 'lucide:wrench',
+    tint: '#64748b',
+    lightColor: '#334155',
+    darkColor: '#94a3b8',
+  },
+  Prototype: {
+    icon: 'lucide:flask-conical',
+    tint: '#d946ef',
+    lightColor: '#a21caf',
+    darkColor: '#e879f9',
+  },
+  Archived: {
+    icon: 'lucide:archive',
+    tint: '#a1a1aa',
+    lightColor: '#52525b',
+    darkColor: '#a1a1aa',
+  },
+  'Open Source': {
+    icon: 'lucide:code',
+    tint: '#84cc16',
+    lightColor: '#4d7c0f',
+    darkColor: '#a3e635',
+  },
+  'Closed Source': {
+    icon: 'lucide:shield',
+    tint: '#71717a',
+    lightColor: '#3f3f46',
+    darkColor: '#a1a1aa',
+  },
+  Private: {
+    icon: 'lucide:key-round',
+    tint: '#78716c',
+    lightColor: '#44403c',
+    darkColor: '#a8a29e',
+  },
+  Public: {
+    icon: 'lucide:eye',
+    tint: '#38bdf8',
+    lightColor: '#0369a1',
+    darkColor: '#38bdf8',
+  },
+  EVM: {
+    icon: 'simple-icons:ethereum',
+    tint: '#627eea',
+    lightColor: '#3b52c4',
+    darkColor: '#8199f5',
+  },
+  Solana: {
+    icon: 'simple-icons:solana',
+    tint: '#9945ff',
+    lightColor: '#6d28d9',
+    darkColor: '#b77dff',
+  },
+  Remote: {
+    icon: 'lucide:globe',
+    tint: '#14b8a6',
+    lightColor: '#0f766e',
+    darkColor: '#2dd4bf',
+  },
 }
 
 export function statusBadge(label: string): StatusBadge | undefined {
   return badges[label]
 }
 
-export function statusTint(label: string): string | undefined {
+export function statusStyle(label: string): string | undefined {
   const badge = badges[label]
   if (!badge) return undefined
-  return `background-color: color-mix(in oklab, ${badge.color} 16%, transparent);`
+  return `--badge-tint: ${badge.tint}; --badge-icon-light: ${badge.lightColor}; --badge-icon-dark: ${badge.darkColor};`
 }

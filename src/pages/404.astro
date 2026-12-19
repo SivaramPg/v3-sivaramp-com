@@ -79,13 +79,13 @@ import { Icon } from 'astro-icon/components'
     </style>
   </head>
   <body
-    class="bg-gray-50 dark:bg-gray-950 text-gray-900 dark:text-gray-100 w-full min-h-screen"
+    class="bg-gray-50 dark:bg-gray-950 text-gray-900 dark:text-gray-100 w-full min-h-screen antialiased"
   >
     <main
       class="w-full max-w-5xl mx-auto min-h-screen px-4 flex flex-col items-center justify-center gap-6 text-center"
     >
       <p
-        class="font-mono text-sm text-gray-500 dark:text-gray-400 bg-gray-200 dark:bg-gray-900 rounded-md px-3 py-1.5"
+        class="font-mono text-sm text-gray-700 dark:text-gray-300 bg-gray-200 dark:bg-gray-900 rounded-md px-3 py-1.5"
       >
         HTTP 404 · Not Found
       </p>
@@ -97,7 +97,7 @@ import { Icon } from 'astro-icon/components'
         > 404
       </h1>
 
-      <p class="text-lg md:text-xl text-gray-700 dark:text-gray-300 max-w-md">
+      <p class="text-lg md:text-xl text-gray-700 dark:text-gray-300 max-w-md text-pretty">
         This page doesn't exist. The link might be old, or it moved somewhere
         else while nobody was looking.
       </p>
@@ -105,17 +105,17 @@ import { Icon } from 'astro-icon/components'
       <div class="flex gap-3 flex-wrap items-center justify-center mt-2">
         <a
           href="/"
-          class="btn flex items-center gap-2 px-4 py-2.5 font-semibold"
+          class="btn-primary flex items-center gap-2 ps-3.5 pe-4 py-2.5 font-semibold"
         >
-          <Icon name="lucide:home" class="w-4 h-4" />
-          Back to Home
+          <Icon name="lucide:home" class="w-4 h-4 shrink-0" aria-hidden="true" />
+          <span>Back to Home</span>
         </a>
         <a
           href="https://blog.sivaramp.com/"
-          class="btn flex items-center gap-2 px-4 py-2.5 font-semibold"
+          class="btn flex items-center gap-2 ps-3.5 pe-4 py-2.5 font-semibold"
         >
-          <Icon name="lucide:rss" class="w-4 h-4" />
-          Read the Blog
+          <Icon name="lucide:rss" class="w-4 h-4 shrink-0" aria-hidden="true" />
+          <span>Read the Blog</span>
         </a>
       </div>
     </main>

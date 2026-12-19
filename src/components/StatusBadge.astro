@@ -1,0 +1,31 @@
+---
+import { Icon } from 'astro-icon/components'
+import { statusBadge, statusStyle } from '../lib/statusBadge'
+
+interface Props {
+  label: string
+}
+
+const { label } = Astro.props
+const badge = statusBadge(label)
+const style = statusStyle(label)
+---
+
+<div
+  class:list={[
+    'rounded-md py-1 px-2 text-xs font-medium flex items-center gap-1.5',
+    badge ? 'status-badge' : 'bg-gray-200 dark:bg-gray-800',
+  ]}
+  style={style}
+>
+  {
+    badge && (
+      <Icon
+        name={badge.icon}
+        class="w-3.5 h-3.5 shrink-0 status-badge-icon"
+        aria-hidden="true"
+      />
+    )
+  }
+  <span>{label}</span>
+</div>

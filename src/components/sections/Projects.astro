@@ -43,7 +43,7 @@ import SectionTitle from '../SectionTitle.astro'
       title="PostBoo"
       iconUrl="/projects/icons/postboo.png"
       image={postbooImg}
-      status="Pre-launch"
+      status="Pre-Launch"
       description="Social media scheduling across 12 platforms, with an MCP server and a typed REST API so AI agents can schedule posts as well as people."
       highlights={[
         'Two-level publish state machine on pg-boss in Postgres: an attempt row is written before every platform call, and unknown outcomes go to a verifying reconciler instead of a blind retry, because a double post is worse than a missed one',
@@ -64,7 +64,7 @@ import SectionTitle from '../SectionTitle.astro'
       title="Sarathi"
       iconUrl="/projects/icons/sarathi.png"
       image={sarathiImg}
-      status="Pre-launch"
+      status="Pre-Launch"
       description="An AI strategy studio and execution bridge for Indian intraday F&O. A trader's own TradingView alert becomes an order card in Telegram and on the web, and nothing reaches their broker until they tap Confirm."
       highlights={[
         'Compliance by construction: no custody and no autonomous mode, so the human confirm is a required step in the data model; one decide() path serves the Telegram bot, the dashboard and the expiry sweeper, and every signal, decision and fill is journaled',
@@ -85,7 +85,7 @@ import SectionTitle from '../SectionTitle.astro'
       title="Riby"
       iconUrl="/projects/icons/riby.png"
       image={ribyImg}
-      status="Pre-launch"
+      status="Pre-Launch"
       description="The pager for AI agents. An agent in Claude Code, Cursor or any MCP harness pages its human for a permission, a plan check or a steering decision; the request lands in Telegram, Discord or the dashboard, and one tap sends the answer back to the waiting agent."
       highlights={[
         'Requests block correctly where hosted tools time out: a local stdio MCP server keeps the call alive with progress notifications, and the API wakes the waiting agent with a Redis push over long-poll',
@@ -179,7 +179,7 @@ import SectionTitle from '../SectionTitle.astro'
     <Project
       title="varam.chat"
       iconUrl="/projects/icons/varam-chat.png"
-      status="Invite-only"
+      status="Invite-Only"
       image={varamChatImg}
       description="A live, self-hosted multi-model AI chat platform routing 23 models through OpenRouter. Production plumbing throughout, running daily."
       highlights={[
@@ -201,7 +201,7 @@ import SectionTitle from '../SectionTitle.astro'
     <Project
       title="Varam Analytics"
       iconUrl="/projects/icons/varam-analytics.png"
-      status="Invite-only"
+      status="Invite-Only"
       image={varamAnalyticsImg}
       description="Self-hosted, cookieless web analytics, running in production and powering the analytics on this very site."
       highlights={[

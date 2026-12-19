@@ -1,8 +1,7 @@
 ---
-import { Icon } from 'astro-icon/components'
-import { statusBadge, statusTint } from '../lib/statusBadge'
-import { techIcon, techTint } from '../lib/techIcons'
 import Pulse from './Pulse.astro'
+import StatusBadge from './StatusBadge.astro'
+import TechChip from './TechChip.astro'
 
 interface Props {
   companyName: string
@@ -30,18 +29,20 @@ const {
 } = Astro.props
 ---
 
-<div class="border-gray-500 border-l-2 pl-4 pb-8 relative last-of-type:pb-2">
+<div class="border-gray-500 border-s-2 ps-4 pb-8 relative last-of-type:pb-2">
   <Pulse
-    class:list={'absolute top-0 left-0 -translate-x-[9px] translate-y-[6px]'}
+    class:list={
+      'absolute top-0 start-0 -translate-x-[9px] rtl:translate-x-[9px] translate-y-[6px]'
+    }
   />
   <div class="flex items-center justify-between gap-2 md:gap-4 flex-wrap mb-2">
-    <div class="flex items-center gap-2 md:gap-4">
+    <div class="flex items-center gap-2 md:gap-4 flex-wrap">
       {
         companyLogo && (
           <img
             src={companyLogo}
             alt=""
-            class="w-8 h-8 md:w-9 md:h-9 rounded-lg object-contain bg-white"
+            class="w-8 h-8 md:w-9 md:h-9 shrink-0 rounded-lg object-contain bg-white outline -outline-offset-1 outline-black/10 dark:outline-white/10"
             loading="lazy"
             width="36"
             height="36"
@@ -55,33 +56,19 @@ const {
             href={companyWebsiteUrl}
             class="hover:underline underline-offset-4 hover:text-indigo-600 dark:hover:text-indigo-400"
           >
-            <h4 class="font-display font-bold text-xl md:text-2xl">
+            <h3 class="font-display font-bold text-xl md:text-2xl">
               {companyName}
-            </h4>
+            </h3>
           </a>
         ) : (
-          <h4 class="font-display font-bold text-xl md:text-2xl">
+          <h3 class="font-display font-bold text-xl md:text-2xl">
             {companyName}
-          </h4>
+          </h3>
         )
       }
-      {
-        isRemote && (
-          <div
-            class="rounded-md py-1 px-2 bg-gray-300 dark:bg-gray-800 text-xs font-medium flex items-center gap-1.5"
-            style={statusTint('Remote')}
-          >
-            <Icon
-              name={statusBadge('Remote')!.icon}
-              class="w-3.5 h-3.5"
-              style={`color: ${statusBadge('Remote')!.color}`}
-            />
-            <span class="">Remote</span>
-          </div>
-        )
-      }
+      {isRemote && <StatusBadge label="Remote" />}
     </div>
-    <p class="text-lg md:text-xl font-medium">{duration}</p>
+    <p class="text-lg md:text-xl font-medium tabular-nums">{duration}</p>
   </div>
   <p
     class="text-base md:text-lg font-medium text-gray-600 dark:text-gray-400 mb-3"
@@ -98,37 +85,20 @@ const {
               href={achievementUrl}
               class="hover:underline underline-offset-4 hover:text-indigo-600 dark:hover:text-indigo-400"
             >
-              <h6 class="font-semibold text-lg">{achievement}</h6>
+              <h4 class="font-semibold text-lg">{achievement}</h4>
             </a>
           ) : (
-            <h6 class="font-semibold text-lg">{achievement}</h6>
+            <h4 class="font-semibold text-lg">{achievement}</h4>
           )}
-          <ul class="list-disc pl-8 mb-2">
+          <ul class="list-disc ps-8 mb-2">
             {description.map((value) => (
-              <li class="list-item w-full md:w-3/4 text-sm sm:text-base text-gray-700 dark:text-gray-300 text-balance">
+              <li class="list-item max-w-xl text-sm sm:text-base text-gray-700 dark:text-gray-300 text-pretty">
                 {value}
               </li>
             ))}
           </ul>
           <div class="flex gap-2 flex-wrap w-full">
-            {technologies.map((item: string) => (
-              <div
-                class="p-1 px-2 md:px-3 leading-none font-medium rounded-lg flex items-center gap-1.5 text-xs md:text-sm bg-gray-200 dark:bg-gray-900"
-                style={techTint(item)}
-              >
-                {techIcon(item) && (
-                  <img
-                    src={techIcon(item)}
-                    alt=""
-                    class="w-3.5 h-3.5 rounded-xs object-contain"
-                    loading="lazy"
-                    width="14"
-                    height="14"
-                  />
-                )}
-                <span class="">{item}</span>
-              </div>
-            ))}
+            {technologies.map((item: string) => <TechChip label={item} />)}
           </div>
         </div>
       ))
