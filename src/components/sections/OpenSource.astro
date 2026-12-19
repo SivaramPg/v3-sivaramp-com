@@ -3,6 +3,7 @@ import branchyardImg from '../../assets/projects/branchyard.png'
 import desilogImg from '../../assets/projects/desilog.jpg'
 // import displayYourBagsImg from '../../assets/projects/display-your-bags.png'
 import markdownbinImg from '../../assets/projects/markdownbin.png'
+import murasakiImg from '../../assets/projects/murasaki.png'
 import contractsImg from '../../assets/projects/prediction-contracts.webp'
 import pwaIconsImg from '../../assets/projects/pwa-icons.png'
 // import rawdocsImg from '../../assets/projects/rawdocs.png'
@@ -163,6 +164,28 @@ import SectionTitle from '../SectionTitle.astro'
       ]}
       stack={['Next.js 16', 'React 19', 'Cheerio', 'Tailwind 4']}
       websiteUrl="https://site-metadata.sivaramp.com"
+      websiteLabel="Live Site"
+    />
+    <Project
+      title="Murasaki"
+      statuses={['Closed Source']}
+      iconUrl="/projects/icons/murasaki.png"
+      image={murasakiImg}
+      description="546 free browser-based utilities across 12 categories (PDFs, images, audio/video, code, data, security, and more) running 100% on-device with no uploads and no accounts."
+      highlights={[
+        '160 distinct engines and 45 Web Workers handling PDF editing/signing/unlocking, Mediabunny audio/video processing, WASM hashing/compression, and sandboxed code execution entirely client-side',
+        "Prerendered static HTML on Cloudflare with per-page SHA-256 CSP headers enforcing connect-src 'self', so file data never leaves the tab",
+        "Build-time offline PWA bundler maps each engine's exact chunks, workers, and WASM/PDF assets into a service worker for per-tool offline installs, paired with universal file-drop tool routing",
+      ]}
+      stack={[
+        'React 19',
+        'TanStack Start',
+        'Tailwind 4',
+        'Web Workers',
+        'WASM',
+        'Cloudflare',
+      ]}
+      websiteUrl="https://murasaki.sivaram.dev"
       websiteLabel="Live Site"
     />
     {/*
