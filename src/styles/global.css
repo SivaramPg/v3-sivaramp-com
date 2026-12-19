@@ -3,11 +3,16 @@
 /* Dark mode is toggled via a `.dark` class on <html> (see ThemeSwitch.astro) */
 @custom-variant dark (&:where(.dark, .dark *));
 
+@font-face {
+  font-family: 'Inter Variable';
+  src: url('/fonts/InterVariable.woff2') format('woff2');
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+}
+
 @theme {
-  --font-sans: 'Atkinson Hyperlegible Next', ui-sans-serif, system-ui,
-    sans-serif;
-  --font-display: 'Funnel Display', 'Atkinson Hyperlegible Next',
-    ui-sans-serif, system-ui, sans-serif;
+  --font-sans: 'Inter Variable', ui-sans-serif, system-ui, sans-serif;
 }
 
 /* Tailwind v4 changed the default border color from gray-200 to currentColor.
@@ -62,6 +67,7 @@
 
 /* Keep the page still behind the open lightbox. */
 html {
+  font-optical-sizing: auto;
   scrollbar-gutter: stable;
 }
 html:has(#lightbox[open]) {
