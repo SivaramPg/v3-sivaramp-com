@@ -30,6 +30,7 @@
     "@types/pngjs": "^6.0.5",
     "pngjs": "^7.0.0",
     "prettier": "^3.9.5",
-    "prettier-plugin-astro": "^0.14.1"
+    "prettier-plugin-astro": "^0.14.1",
+    "sharp": "0.35.3"
   }
 }

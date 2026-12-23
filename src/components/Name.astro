@@ -1,8 +1,19 @@
 ---
+import { Image } from 'astro:assets'
+import avatar from '../assets/avatar.webp'
 import ThemeSwitch from './ThemeSwitch.astro'
 ---
 
 <div class="flex items-center justify-between sm:justify-start gap-3 sm:gap-4">
+  <Image
+    src={avatar}
+    alt=""
+    width={64}
+    height={64}
+    densities={[1, 2, 3]}
+    loading="eager"
+    class="shrink-0 w-12 h-12 md:w-16 md:h-16"
+  />
   <h1 class="font-bold tracking-[-0.025em] text-3xl sm:text-4xl md:text-5xl min-w-0">
     Sivaram Pandariganthan
   </h1>
